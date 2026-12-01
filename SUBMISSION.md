@@ -23,7 +23,7 @@ Details: `HOW_TO_DEMO.md`, `docs/PROJECT.md`, `docs/CONSENSUS.md`.
 ## Evidence
 
 - GitHub: https://github.com/LIBRAPHILIP/wayseal
-- Live app: published on Vercel after this contract (see the production URL in the repository README)
+- Live app: https://wayseal-six.vercel.app
 - Contract: `0x70C76851F3dFD69d1418ed004DFc69F4411e8fAC`
 - Explorer: https://explorer-studio.genlayer.com/address/0x70C76851F3dFD69d1418ed004DFc69F4411e8fAC
 - Deploy tx: `0xb2c729742ba35f31978fc99fb162f4d40d1f458d4838f3c17e8144810b9b70cb`

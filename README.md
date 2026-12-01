@@ -10,7 +10,7 @@ Primary tag: **Gaming**. Tag 1: **Quest Completion**.
 
 | | |
 | --- | --- |
-| App | Published from this repo with `npx vercel --prod` |
+| App | https://wayseal-six.vercel.app |
 | Contract | [`0x70C76851F3dFD69d1418ed004DFc69F4411e8fAC`](https://explorer-studio.genlayer.com/address/0x70C76851F3dFD69d1418ed004DFc69F4411e8fAC) |
 | Network | Studionet, chain 61999 |
 | Deploy | [`0xb2c729742ba35f31978fc99fb162f4d40d1f458d4838f3c17e8144810b9b70cb`](https://explorer-studio.genlayer.com/tx/0xb2c729742ba35f31978fc99fb162f4d40d1f458d4838f3c17e8144810b9b70cb) |

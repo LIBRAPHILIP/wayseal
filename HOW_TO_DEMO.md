@@ -4,7 +4,7 @@ Studionet, chain 61999. Test GEN only.
 
 ## Click path
 
-1. Open the app. The health line should show Studionet.
+1. Open https://wayseal-six.vercel.app. The health line should show Studionet.
 2. Click **Ephemeral account**. Wait until the dock says the account is funded. The hunter field fills with that address.
 3. Leave **Verified speedrun** selected. The spec line is:
 
