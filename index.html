@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wayseal — quest completion on GenLayer</title>
+    <meta
+      name="description"
+      content="Wayseal escrows a gaming quest bounty on GenLayer. Validators re-read speedrun.com, Raider.IO, or Lichess. GEN pays only when that official record is a clear."
+    />
+    <meta name="theme-color" content="#6d5dd3" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#post">Skip to the quest form</a>
+    <header class="top">
+      <a class="brand" href="#post">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="3" />
+          <circle cx="32" cy="32" r="20" fill="none" stroke="#101014" stroke-width="1.25" />
+          <path fill="currentColor" d="M32 14.5 41.2 34h-5.1L32 25.2 27.9 34h-5.1z" />
+          <circle cx="32" cy="42.5" r="2.4" fill="#101014" />
+        </svg>
+        <span>
+          <strong>Wayseal</strong>
+          <em>Gaming · Quest completion</em>
+        </span>
+      </a>
+      <nav>
+        <a href="#post">Post</a>
+        <a href="#board">Board</a>
+        <a href="#rules">Rules</a>
+        <a id="githubLink" href="https://github.com/LIBRAPHILIP/wayseal">GitHub</a>
+      </nav>
+      <div class="session">
+        <label class="sr" for="networkSelect">Network</label>
+        <select id="networkSelect">
+          <option value="studionet">Studionet</option>
+          <option value="bradbury">Bradbury</option>
+          <option value="localnet">Localnet</option>
+        </select>
+        <button type="button" class="ghost" id="btnEphemeral">Ephemeral account</button>
+        <button type="button" class="solid" id="btnWallet">Connect wallet</button>
+      </div>
+    </header>
+    <div class="rainbow" aria-hidden="true"></div>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="pip" id="healthPip"></span>
+            <span id="healthText">Checking Studionet</span>
+          </p>
+          <h1>The pot stays locked until the official record shows the clear.</h1>
+          <p class="lede">
+            A quest bounty usually pays when someone posts a screenshot. Wayseal escrows the GEN
+            and asks GenLayer to read the public record. Validators re-fetch a speedrun.com run,
+            a Raider.IO raid, or a Lichess game, and they have to agree. The hunter is paid only
+            after that decision is a clear.
+          </p>
+          <dl class="facts">
+            <div><dt>Pays</dt><dd>Sealed clear</dd></div>
+            <div><dt>Refunds</dt><dd>Deadline, still open</dd></div>
+            <div><dt>Decides</dt><dd>No LLM. The official record.</dd></div>
+          </dl>
+          <p class="account-line" id="accountLine">No account yet. Studionet can fund an ephemeral account.</p>
+        </div>
+        <div class="hero-seal">
+          <svg class="seal" viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="seal-ring" cx="100" cy="100" r="86" />
+            <circle class="seal-inner" cx="100" cy="100" r="68" />
+            <path class="seal-mark" d="M100 46 132 118h-18L100 84 86 118H68z" />
+            <circle cx="100" cy="142" r="7" fill="#101014" />
+          </svg>
+          <ol class="log">
+            <li><span>01</span> Post a pot against one contract-built URL</li>
+            <li><span>02</span> Validators re-read the official record</li>
+            <li><span>03</span> Pay the hunter only after the seal</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="band" id="post">
+        <div class="section-kicker">01 · Post</div>
+        <div class="split">
+          <form id="questForm">
+            <div class="form-head">
+              <h2>Post a quest</h2>
+              <p>The contract builds the URL. A steward cannot paste a page, and this form cannot mark the quest clear.</p>
+            </div>
+            <div class="templates" id="templates"></div>
+            <div class="tabs" role="tablist" aria-label="Record type">
+              <button type="button" class="tab is-on" data-authority="speedrun" role="tab" aria-selected="true">Speedrun</button>
+              <button type="button" class="tab" data-authority="raiderio" role="tab" aria-selected="false">Raid</button>
+              <button type="button" class="tab" data-authority="lichess" role="tab" aria-selected="false">Lichess</button>
+            </div>
+
+            <fieldset data-panel="speedrun">
+              <legend>Speedrun.com run</legend>
+              <div class="grid-2">
+                <label>Run id<input id="srRun" autocomplete="off" spellcheck="false" value="90y6pm7e" /></label>
+                <label>Game id<input id="srGame" autocomplete="off" spellcheck="false" value="29d30dlp" /></label>
+                <label>Player
+                  <span class="pair">
+                    <select id="srPlayerKind">
+                      <option value="user">User id</option>
+                      <option value="guest">Guest</option>
+                    </select>
+                    <input id="srPlayer" autocomplete="off" spellcheck="false" value="61xymxr9" />
+                  </span>
+                </label>
+                <label>At or under (seconds)<input id="srUnder" inputmode="numeric" value="6000" /></label>
+                <label class="span-2">Category id, optional<input id="srCat" autocomplete="off" spellcheck="false" value="nxd1rk8q" /></label>
+              </div>
+            </fieldset>
+
+            <fieldset data-panel="raiderio" hidden>
+              <legend>Raider.IO progression</legend>
+              <div class="grid-2">
+                <label>Who
+                  <select id="raidKind">
+                    <option value="guild">Guild</option>
+                    <option value="character">Character</option>
+                  </select>
+                </label>
+                <label>Region
+                  <select id="raidRegion">
+                    <option value="us">us</option>
+                    <option value="eu">eu</option>
+                    <option value="kr">kr</option>
+                    <option value="tw">tw</option>
+                    <option value="cn">cn</option>
+                  </select>
+                </label>
+                <label>Realm slug<input id="raidRealm" autocomplete="off" spellcheck="false" value="illidan" /></label>
+                <label>Name<input id="raidName" autocomplete="off" value="Liquid" /></label>
+                <label>Raid slug<input id="raidSlug" autocomplete="off" spellcheck="false" value="tier-mn-1" /></label>
+                <label>Difficulty
+                  <select id="raidDiff">
+                    <option value="mythic">mythic</option>
+                    <option value="heroic">heroic</option>
+                    <option value="normal">normal</option>
+                  </select>
+                </label>
+                <label>Bosses required<input id="raidKills" inputmode="numeric" value="9" /></label>
+              </div>
+            </fieldset>
+
+            <fieldset data-panel="lichess" hidden>
+              <legend>Lichess game</legend>
+              <div class="grid-2">
+                <label>Game id<input id="liGame" autocomplete="off" spellcheck="false" value="q7ZvsdUF" /></label>
+                <label>Username<input id="liUser" autocomplete="off" spellcheck="false" value="Lance5500" /></label>
+              </div>
+            </fieldset>
+
+            <div class="grid-2">
+              <label>Title<input id="title" maxlength="60" value="Verify the Vice City run" /></label>
+              <label>Hunter wallet<input id="payee" autocomplete="off" spellcheck="false" placeholder="0x…" /></label>
+              <label class="span-2">Note<input id="note" maxlength="160" value="Pay when speedrun.com shows run 90y6pm7e verified for that player, game, and time." /></label>
+              <label>Deadline (seconds)<input id="deadline" inputmode="numeric" value="86400" /></label>
+              <label>Escrow (GEN)<input id="escrow" inputmode="decimal" value="0.02" /></label>
+            </div>
+            <div class="presets">
+              <button type="button" class="tiny ghost" data-deadline="3600">1 hour</button>
+              <button type="button" class="tiny ghost" data-deadline="86400">1 day</button>
+              <button type="button" class="tiny ghost" data-deadline="604800">7 days</button>
+            </div>
+
+            <div class="spec-box">
+              <p class="kicker">Spec the contract will store</p>
+              <code id="specLine"></code>
+              <p class="spec-error" id="specError" role="alert"></p>
+              <p class="spec-summary" id="specSummary"></p>
+            </div>
+            <div class="actions">
+              <button type="button" class="ghost" id="btnPreview">Check with the contract</button>
+              <button type="submit" class="solid" id="btnPost">Post quest</button>
+            </div>
+          </form>
+
+          <aside class="side">
+            <h2>What a clear means</h2>
+            <ul class="meaning">
+              <li><strong>Speedrun.</strong> The run is verified, the game, player, and optional category match, and primary time is at or under the ceiling. A run that is still <em>new</em> stays open so it can be read again after the examiner verifies it.</li>
+              <li><strong>Raid.</strong> Raider.IO shows at least that many boss kills for the pinned character or guild, raid, and difficulty.</li>
+              <li><strong>Lichess.</strong> The pinned user won that game. A draw, a loss, or an unfinished game does not seal.</li>
+            </ul>
+            <p class="aside-note">An unreadable page does not seal the pot and does not refund it before the deadline. Disagreement between validators reverts the read.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="band" id="board">
+        <div class="section-kicker">02 · Board</div>
+        <div class="board-head">
+          <div>
+            <h2>Live quests</h2>
+            <p id="metaLine">The board is the contract. Refresh reads it again.</p>
+          </div>
+          <div class="address-row">
+            <label class="sr" for="contractAddress">Contract</label>
+            <input id="contractAddress" spellcheck="false" autocomplete="off" placeholder="Wayseal contract 0x…" />
+            <button type="button" class="ghost tiny" id="btnSaveAddress">Use address</button>
+            <button type="button" class="ghost tiny" id="btnRefresh">Refresh</button>
+            <button type="button" class="solid tiny" id="btnDeploy">Deploy</button>
+          </div>
+        </div>
+
+        <div class="dock" id="dock">
+          <div class="dock-seal" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <circle class="dock-ring" cx="32" cy="32" r="26" />
+              <path fill="currentColor" d="M32 14.5 41.2 34h-5.1L32 25.2 27.9 34h-5.1z" />
+            </svg>
+          </div>
+          <div>
+            <p class="kicker" id="phaseLabel">Idle</p>
+            <p id="phaseMessage">No transaction yet. A write moves through submit, consensus, then an accepted receipt.</p>
+            <dl class="consensus" id="consensusList"></dl>
+            <p class="tx-line" id="txLine"></p>
+          </div>
+          <div class="dock-actions">
+            <button type="button" class="ghost tiny" id="btnAppeal" hidden>Appeal</button>
+            <button type="button" class="ghost tiny" id="btnFinalize" hidden>Finalize</button>
+          </div>
+        </div>
+        <div id="boardList" class="board-list"></div>
+      </section>
+
+      <section class="band" id="rules">
+        <div class="section-kicker">03 · Rules</div>
+        <div class="rules">
+          <article>
+            <h2>The page is not the judge.</h2>
+            <p>
+              Posting stores the spec and the GEN. <code>read_record</code> is the only call that
+              fetches the web, and it can seal the quest. <code>pay</code> sends the pot to the
+              hunter pinned at post, and only when the status is already <code>SEALED</code>.
+              After the deadline an open quest refunds the steward. Both parties can consent to
+              unwind while it is still open. A seal cannot be unwound.
+            </p>
+          </article>
+          <article>
+            <h2>Agreement is on the decision, not the page.</h2>
+            <p>
+              Each validator fetches the same contract-built URL and extracts seven fields:
+              authority, source, outcome, reason, and three short observations. The round
+              accepts the leader only when those fields match. Prose, HTML, and JSON key order
+              are not compared. There is no model in the loop.
+            </p>
+          </article>
+          <article>
+            <h2>Use it</h2>
+            <ol>
+              <li>Connect a wallet, or create an ephemeral account on Studionet. That path asks Studio to fund the account.</li>
+              <li>Pick a template, or fill a record. Check with the contract and confirm the URL.</li>
+              <li>Post the quest with at least 0.02 GEN in the example, and a deadline of at least two minutes.</li>
+              <li>Read the record. Wait until the receipt is accepted, then refresh. Pay only shows after a seal.</li>
+            </ol>
+            <p class="doc-links">
+              <a href="/docs/PROJECT.md">Product notes</a>
+              <a href="/docs/CONSENSUS.md">Consensus</a>
+              <a href="/contracts/wayseal.py">Contract</a>
+              <a href="/SUBMISSION.md">Submission</a>
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>Wayseal</span>
+      <span id="footerNet">Studionet</span>
+      <span>Test GEN. A quest pot, not a wallet.</span>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

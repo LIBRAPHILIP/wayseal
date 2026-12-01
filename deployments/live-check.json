@@ -1,0 +1,15 @@
+{
+  "network": "studionet",
+  "chainId": 61999,
+  "address": "0x70C76851F3dFD69d1418ed004DFc69F4411e8fAC",
+  "questId": "1",
+  "which": "speedrun",
+  "spec": "speedrun 90y6pm7e game 29d30dlp player u:61xymxr9 under 6000",
+  "reason": "verified_under_time",
+  "postTx": "0xbe41fad2ffdd8f0d62741520fc395157a77a28ae8a03e6f91966d6a8277a68bc",
+  "readTx": "0x666d2b98ec59ffecd2ec9cfa01905dfc38fa47305a35105d26fd5577705af3b7",
+  "payTx": "0x5b3e5e73a3cb5e14d3906cfbb41a6ecba1c5cd278e00b4385fa7fccf48d184cc",
+  "hunter": "0xd24629e71EdF3444338C57f6D1A15186ecFF5Cab",
+  "escrowWei": "20000000000000000",
+  "checkedAt": "2026-12-01T06:08:38.228Z"
+}

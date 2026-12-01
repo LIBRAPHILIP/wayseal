@@ -1,0 +1,11 @@
+{
+  "primitive": "Wayseal",
+  "version": "1.0.0-wayseal",
+  "address": "0x70C76851F3dFD69d1418ed004DFc69F4411e8fAC",
+  "chainId": 61999,
+  "network": "studionet",
+  "deployTx": "0xb2c729742ba35f31978fc99fb162f4d40d1f458d4838f3c17e8144810b9b70cb",
+  "explorer": "https://explorer-studio.genlayer.com/address/0x70C76851F3dFD69d1418ed004DFc69F4411e8fAC",
+  "deployedAt": "2026-12-01T06:03:34.247Z",
+  "deployer": "0x0eCC9EE4402Ed925AFd6128f073B903F0dC6E764"
+}

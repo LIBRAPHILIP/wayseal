@@ -1,0 +1,23 @@
+{
+  "name": "wayseal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Wayseal seals gaming quest bounties on GenLayer. GEN pays only when the official record shows the clear.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4181",
+    "test": "node --test tests/spec.node.test.js",
+    "test:py": "python -m unittest tests.test_rules",
+    "deploy:studionet": "node scripts/deploy.mjs studionet",
+    "demo:studionet": "node scripts/demo-run.mjs"
+  },
+  "dependencies": {
+    "genlayer-js": "^2.2.0",
+    "viem": "^2.55.10"
+  },
+  "devDependencies": {
+    "vite": "^6.0.7"
+  }
+}
